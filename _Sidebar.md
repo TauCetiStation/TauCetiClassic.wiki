@@ -1,2 +1,2 @@
-- [[Главная]]
+- [[Home]]
 - [[Code Convention]]
