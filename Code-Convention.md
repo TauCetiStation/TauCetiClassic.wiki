@@ -112,8 +112,7 @@ obj
 			code
 	item
 		weapon
-			var
-				name = "Weapon"
+			name = "Weapon"
 			proc
 				proc_name2()
 					..()
