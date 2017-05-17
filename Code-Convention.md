@@ -76,8 +76,8 @@ list( 1 , 2 , 3 , 4 , 5 )
 #define B "anything"	//Это что угодно.
 
 Хорошо:
-#define A "something"  // Это что-то
-#define B "anything"   // Это что угодно
+#define A "something"  // Это что-то.
+#define B "anything"   // Это что угодно.
 ```
 
 ### Выравнивание новых строк
