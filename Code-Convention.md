@@ -72,8 +72,8 @@ list( 1 , 2 , 3 , 4 , 5 )
 Форматирование только через пробелы. Обратите внимание на выравнивание.
 ```
 Плохо:
-#define A "something"		//	Это что-то
-#define B "anything"	//Это что угодно
+#define A "something"		//	Это что-то.
+#define B "anything"	//Это что угодно.
 
 Хорошо:
 #define A "something"  // Это что-то
