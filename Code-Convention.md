@@ -209,6 +209,26 @@ var/path = /obj/item/something
 ### Булевский тип
 Вместо 1 и 0 используйте `TRUE` и `FALSE` соответственно.
 
+### Использование `src`
+Используйте только тогда, когда это необходимо.
+```
+Плохо:
+/mob/some/class/proc/foo()
+	src.some_var = some_value
+	src.another_var = another_value
+
+Хорошо:
+/mob/some/class/proc/foo()
+	some_var = some_value
+	another_var = another_value
+
+Пример необходимого использования:
+/mob/some/class/proc/foo(some_var, another_var)
+	src.some_var = some_var
+	src.another_var =  another_var
+```
+
+
 ### Особенности BYOND
 #### Использование `spawn()`
 Не используйте. О причинах читайте тут [Работа с реалтайм событиями].
