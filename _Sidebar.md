@@ -1,2 +1,4 @@
 - [[Home]]
 - [[Code Convention]]
+- Procs
+  - [[New() & atom_init()]]
