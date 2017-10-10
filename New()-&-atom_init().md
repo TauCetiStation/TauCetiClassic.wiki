@@ -106,6 +106,7 @@ Path : /obj/item/stack/cable_coil/cut/red
 	explosion(src, 5) // so we throw diamonds around
 	if(!QDELETED(src)) // incase explosion didn't gib us.
 		qdel(src)
+```
 
 ***
 
