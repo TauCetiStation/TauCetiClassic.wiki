@@ -1,5 +1,8 @@
 - [[Home]]
-- [[Code Convention]]
-- [[For Reviewers]]
-- Procs
+- Contributing
+  - [[Code Convention]]
+  - [[Styling of Pull Requests for Dummies]]
+- Coding
   - [[New(), atom_init()]]
+- Reviewing
+  - [[For Reviewers]]
