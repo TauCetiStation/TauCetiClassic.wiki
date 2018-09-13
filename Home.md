@@ -6,5 +6,5 @@
 
 Если вы здесь впервые, то настоятельно советуем прочитать наш [Code Convention](https://github.com/TauCetiStation/TauCetiClassic/wiki/Code-Convention). Ему нужно следовать при работе с кодом. Также, перед созданием пулл реквеста обязательно прочтите [Contributing Guide](https://github.com/TauCetiStation/TauCetiClassic/blob/master/CONTRIBUTING.md).
 
-Если у вас возникают вопросы связанные с кодом или чем-то подобным, то не стесняйтесь заходить в нашу конференцию [RocketChat](https://chat.tauceti.ru/channel/rnd). Вход бесплатный 😄.
+Если у вас возникают вопросы связанные с кодом или чем-то подобным, то не стесняйтесь заходить в нашу конференцию [Discord](https://discord.gg/YCWRjkb). Вход бесплатный 😄.
  
