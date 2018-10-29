@@ -2,7 +2,7 @@
 - Contributing
   - [[Code Convention]]
   - [[Styling of Pull Requests for Dummies]]
-  - [[Map merge and DMI merge]]
+  - [[F.A.Q.-по-работе-с-картой]]
 - Coding
   - [[New(), atom_init()]]
 - Reviewing
