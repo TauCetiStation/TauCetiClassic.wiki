@@ -2,7 +2,7 @@
 - Contributing
   - [[Code Convention]]
   - [[Styling of Pull Requests for Dummies]]
-  - [[F.A.Q.-по-работе-с-картой]]
+  - [[F.A.Q. по работе с картой]]
 - Coding
   - [[New(), atom_init()]]
 - Reviewing
