@@ -1,10 +1,10 @@
-- [[Home]]
-- Contributing
+### [[Home]]
+### Contributing
   - [[Code Convention]]
   - [[Styling of Pull Requests for Dummies]]
   - [[F.A.Q. по работе с картой]]
   - [[Добавление своей станции]]
-- Coding
+### Coding
   - [[New(), atom_init()]]
-- Reviewing
+### Reviewing
   - [[For Reviewers]]
