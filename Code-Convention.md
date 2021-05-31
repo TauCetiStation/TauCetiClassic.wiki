@@ -259,7 +259,122 @@ var/count = L.len
 
 ### Особенности BYOND
 #### Использование `spawn()`
-Не используйте. О причинах читайте тут [Работа с реалтайм событиями].
+Не используйте. В зависимости от того, как используется спавн есть два пути замены:
+- Если **spawn(time)**:
+  - Как правило, такие спавны заменяются на addtimer(CALLBACK())
+	- ```addtimer(CALLBACK(thingtocall, .proc/proc_name, args), time)```
+  - Если с помощью спавна лишь изменяется переменная датума, то лучше использовать VARSET_IN.
+	- ```VARSET_IN(datum, var, var_value, time)```
+- Если **spawn()** или **spawn(0)**:
+  - Если спавн содержит единственный прок, то просто оберните его в INVOKE_ASYNC. Иначе перенесите всё содержимое спавна в новый прок, который и добавите в INVOKE_ASYNC()
+	- ```INVOKE_ASYNC(thingtocall, .proc/proc_name, args)```
+  - Если всё содержимое прока обернуто в спавн, то в самом проке прописать set waitfor = FALSE
+	- ```set waitfor = FALSE```
+
+Примеры замен под спойлерами ниже:
+
+<details>
+	<summary>Пример замены spawn(time)</summary>
+
+```dm
+//Плохо:
+/mob/some/class/proc/foo()
+	code
+	spawn(20)
+		switch(variable)
+			if(1)
+				do_something
+			if(2)
+				return
+
+	spawn(40)
+		other_mob.do_something_crazy(a, b)
+
+	spawn(30)
+		name = "Steve"
+
+//Хорошо:
+/mob/some/class/proc/foo()
+	code
+	Addtimer(CALLBACK(src, .proc/do_something_wrapper, variable), 20)
+	Addtimer(CALLBACK(other_mob, .proc/do_something_crazy, a, b), 40)
+	VARSET_IN(src, name, "Steve", 30)
+
+/mob/some/class/proc/do_something_wrapper(variable)
+	switch(variable)
+		if(1)
+			do_something
+		if(2)
+			return
+```
+
+</details>
+
+
+<details>
+	<summary>Пример замены spawn(0)</summary>
+
+```dm
+//Плохо:
+/mob/some/class/proc/foo()
+	spawn(0)
+		switch(variable)
+			if(1)
+				do_something
+			if(2)
+				return
+		
+//Хорошо:
+/mob/some/class/proc/foo()
+	set waitfor = FALSE
+
+	switch(variable)
+		if(1)
+			do_something
+		if(2)
+			return
+
+```
+
+```dm
+//Плохо:
+/mob/some/class/proc/foo()
+	code
+	spawn(0)
+		switch(variable)
+			if(1)
+				do_something
+			if(2)
+				return
+		
+//Хорошо:
+/mob/some/class/proc/foo()
+	code
+	INVOKE_ASYNC(src, .proc/do_something_wrapper, variable)
+
+/mob/some/class/proc/do_something_wrapper(variable)
+	switch(variable)
+		if(1)
+			do_something
+		if(2)
+			return
+
+//Хорошо:
+/mob/some/class/proc/foo()
+	code
+	do_something_wrapper(variable)
+
+/mob/some/class/proc/do_something_wrapper(variable)
+	set waitfor = FALSE
+
+	switch(variable)
+		if(1)
+			do_something
+		if(2)
+			return
+```
+</details>
+
 
 #### Работа с циклами (black magic)
 Цикл вида `for(var/i = 1; i <= const_val; i++)` должен быть записан в следующей форме `for(var/i in 1 to const_val)`. Причина: второй цикл работает быстрее. Почему? Хороший вопрос, стоит задать его кодерам BYOND. У обоих видов одинаковое поведение, но у второго есть нюансы. `to` тоже самое, что и `<=`, соответственно чтобы было `<` нужно сделать `for(var/i in 1 to const_val - 1)`. Ещё важный момент - `const_val` переменная не должна быть изменена во время цикла. То есть если вы делаете проход по списку, который изменяется внутри цикла, а `const_val` размер списка, то вам нужно использовать классический, первый, вариант.
