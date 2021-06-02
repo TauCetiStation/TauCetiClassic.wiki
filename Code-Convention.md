@@ -264,10 +264,10 @@ var/count = L.len
 
 В зависимости от того, как используется спавн есть два пути замены:
 - Если **spawn(time)**:
-  - Как правило, такие спавны заменяются на ```addtimer(CALLBACK(thingtocall, .proc/proc_name, args), time)```
+  - Как правило, такие спавны заменяются на ```addtimer(CALLBACK(thingtocall, thingtocall_path.proc/proc_name, args), time)```
   - Если с помощью спавна лишь изменяется переменная датума, то лучше использовать ```VARSET_IN(datum, var, var_value, time)```.
 - Если **spawn()** или **spawn(0)**:
-  - Если спавн содержит единственный прок, то просто оберните его в ```INVOKE_ASYNC(thingtocall, .proc/proc_name, args)```. Иначе перенесите всё содержимое спавна в новый прок, который уже и добавите в ```INVOKE_ASYNC(thingtocall, .proc/proc_name, args)```
+  - Если спавн содержит единственный прок, то просто оберните его в ```INVOKE_ASYNC(thingtocall, thingtocall_path.proc/proc_name, args)```. Иначе перенесите всё содержимое спавна в новый прок, который уже и добавите в ```INVOKE_ASYNC(thingtocall, thingtocall_path.proc/proc_name, args)```
   - Если всё содержимое прока обернуто в спавн, то в самом проке прописать ```set waitfor = FALSE```
 
 Примеры замен под спойлерами ниже:
@@ -296,7 +296,7 @@ var/count = L.len
 /mob/some/class/proc/foo()
 	code
 	Addtimer(CALLBACK(src, .proc/do_something_wrapper, variable), 20)
-	Addtimer(CALLBACK(other_mob, .proc/do_something_crazy, a, b), 40)
+	Addtimer(CALLBACK(other_mob, /mob.proc/do_something_crazy, a, b), 40)
 	VARSET_IN(src, name, "Steve", 30)
 
 /mob/some/class/proc/do_something_wrapper(variable)
